@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flowers for you</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-content: center;
+           text-align: center; background: #1f2a44; color: #fff6e9;
+           font-family: Georgia, serif; }
+    svg { width: min(90vw, 400px); }
+    .stem { stroke: #6fae75; stroke-width: 5; fill: none; }
+  </style>
+</head>
+<body>
+  <svg id="bouquet" viewBox="0 0 400 450"></svg>
+  <h1>These are for you</h1>
+
+  <script>
+    const svg = document.getElementById("bouquet");
+
+    // x, y = where the flower head sits
+    const flowers = [
+      { x: 110, y: 140, colour: "#ff8fab" },
+      { x: 200, y: 90,  colour: "#ffd166" },
+      { x: 290, y: 140, colour: "#c8a2ff" },
+      { x: 160, y: 190, colour: "#ff6b6b" },
+      { x: 245, y: 195, colour: "#8ecae6" }
+    ];
+
+    // stems first, so they sit behind the petals
+    for (const f of flowers) {
+      svg.innerHTML += `<path class="stem" d="M200 420 Q200 300 ${f.x} ${f.y}"/>`;
+    }
+
+    // each flower: 6 petals rotated around a centre
+    for (const f of flowers) {
+      for (let angle = 0; angle < 360; angle += 60) {
+        svg.innerHTML += `<ellipse cx="${f.x}" cy="${f.y - 24}" rx="15" ry="26"
+          fill="${f.colour}" transform="rotate(${angle} ${f.x} ${f.y})"/>`;
+      }
+      svg.innerHTML += `<circle cx="${f.x}" cy="${f.y}" r="13" fill="#7a4b2a"/>`;
+    }
+
+    // wrapping paper
+    svg.innerHTML += `<polygon points="120,290 280,290 215,440 185,440" fill="#e9d8b4"/>`;
+  </script>
+</body>
+</html>
