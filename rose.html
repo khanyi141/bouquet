@@ -1,0 +1,80 @@
+<!-- SVG stands for scalable vector graphics - its a way of drawing pictures by writing instructions
+An Svg is like giving someone directions such as "put a pink circle here this big
+"-->
+
+<!-- cx is how far across, cy is how far down (not up), r is your radius, and fill is your colour
+ Viewbox is page, it sets up our grid where we start at (0,0) and makes it 200 units wide and 200 tall, your canvas basically
+ Width is how big it appears on screen
+ So our sheet/canvas is 200 x200 so 
+ first circle 50 + 20 = 70 and it fits within 200 right
+ Second make it 100 + 40 = 140 and fits within 200
+ You have to make everything fit within our viewbox, our canvas-->
+
+ <!-- To make the layers look like petals, introduce a stroke
+  A stroke is a an outline, like tracing round a shape with a pen
+  -->
+
+<!--to curl in the middle, we introduce a <path>
+A <path> is like giving a pen directions, its instructions go inside 
+M x y means move, "lift the pen and put it down at this point" - put the pen down on the left
+Q cx cy - lean toward this point above (the magnet)
+x y means curve, "draw to the point x y, bending towards cx cy" -- finish on the right
+-->
+
+<!--<svg viewBox="0 0 200 200" width="400">
+  <circle cx="100" cy="100" r="50" fill="pink" stroke="mediumvioletred" stroke-width="2" stroke-dasharray="40 12" stroke-linecap="round" transform="rotate(90 100 100)"/>
+  <circle cx="100" cy="100" r="35" fill="hotpink" stroke="mediumvioletred" stroke-width="2" stroke-dasharray="40 10" stroke-linecap="round" transform="rotate(45 100 100)"/>
+  <circle cx="100" cy="100" r="20" fill="deeppink" stroke="mediumvioletred" stroke-width="2" stroke-dasharray="40 15" stroke-linecap="round" transform="rotate(30 100 100)"/>
+  <path d="M 90 100 Q 100 90 110 100 Q 100 120 94 100 Q 100 96 105 100"  fill="none" stroke="mediumvioletred" stroke-width="2"/>
+</svg>-->
+
+
+<svg viewBox="-150 -150 300 360" width="400" style="display: block; margin: 0 auto;">
+    <style>
+        .stem {
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+            animation: draw 2s ease-out forwards;
+        }
+        @keyframes draw { to { stroke-dashoffset: 0;} }
+        .bloom {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: bloom 0.8s ease-out both;
+        }@keyframes bloom { from { transform: scale(0); } to { transform: scale(1); } }
+
+        .message {
+            opacity: 0;
+            animation: appear 1.5s ease-out 3.6s forwards;
+        }
+        @keyframes appear { to {opacity: 1; }
+    }
+    </style>
+    <path class="stem" pathLength="1" d="M 0 140 Q 0 60 0 0" fill="none" stroke="green" stroke-width="4"/>
+    <path class="stem" pathLength="1" d="M 0 140 Q 0 60 82 0" fill="none" stroke="green" stroke-width="4"/>
+    <path class="stem" pathLength="1" d="M 0 140 Q 0 60 -82 0" fill="none" stroke="green" stroke-width="4"/>
+    <defs>
+        <g id="leaf">
+            <path d="M 0 0 Q 25 -15 50 0 Q 25 15 0 0" fill="green"/>
+        </g>
+    </defs>
+    <use href="#leaf" transform="translate(10 80) rotate(-27)"/>
+    <use href="#leaf" transform="translate(-10 80) scale(-1 1) rotate(-27)"/>
+    <g class="bloom" style="animation-delay: 1.8s">
+        <g id="rose">
+
+            <path d="M -45 0 Q -45 -50 0 -30 Q 45 -50 45 0 Q 0 50 -45 0" fill="hotpink"/>
+            <path d ="M -45 0 Q 0 85 45 0 Q 0 20 -45 0" fill="pink"/>
+            <path d="M 90 100 Q 100 90 110 100 Q 100 120 94 100 Q 100 96 105 100"  fill="none" stroke="mediumvioletred" stroke-width="1" transform="translate(0 -14) scale(2.6 2) translate(-100 -100)" stroke-linecap="round"/>
+        </g>
+    </g>
+    <g class="bloom" style="animation-delay: 2.3s">
+        <use href="#rose" transform="translate(82 0) rotate(35)"/>
+    </g>
+    <g class="bloom" style="animation-delay: 2.8s">
+        <use href="#rose" transform="translate(-82 0) rotate(-35)"/>
+    </g>
+    <path d="M -30 95 L 30 95 Q 50 105 50 125 L 50 135 Q 50 145 40 145 L -40 145 Q -50 145 -50 135 L -50 125 Q -50 105 -30 95 Z" fill="white" fill-opacity="0.35" stroke="lightblue" stroke-width="3"/>
+
+    <text class="message" x="0" y="185" text-anchor="middle" font-family="Georgia, serif" font-size="20" fill="mediumvioletred">hope these brighten your day</text>
+</svg>
